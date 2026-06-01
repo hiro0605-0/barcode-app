@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>バーコード判定アプリ</h2>
+
+<video id="preview" width="300"></video>
+
+<p>読み取ったコード：</p>
+<input id="codeInput" style="font-size:20px; width:200px;" readonly>
+
+<h1 id="judge" style="font-size:100px; margin-top:20px;"></h1>
+
+<script src="https://unpkg.com/@zxing/library@latest"></script>
+<script>
+const codeReader = new ZXing.BrowserBarcodeReader();
+
+// 判定条件：1以上なら〇
+function judgeValue(value) {
+  return value >= 1 ? "〇" : "×";
+}
+
+// カメラ起動してバーコード読み取り
+codeReader.decodeFromVideoDevice(null, "preview", (result) => {
+  if (result) {
+    const code = result.text;
+    document.getElementById("codeInput").value = code;
+    document.getElementById("judge").innerText = judgeValue(Number(code));
+  }
+});
+</script>
+</body>
+</html>
